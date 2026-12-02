@@ -1,11 +1,6 @@
 """
 Tests for the user API.
 """
-
-import email
-from email.policy import HTTP
-from os import name
-
 from django.test import TestCase
 from django.contrib.auth import get_user_model
 from django.urls import reverse
@@ -28,7 +23,6 @@ class PublicUserApiTests(TestCase):
 
     def setUP(self):
         self.client = APIClient()
-
 
     def test_create_user_success(self):
         """Test creating a user is successful."""
@@ -144,7 +138,7 @@ class PrivateUserApiTests(TestCase):
         res = self.client.get(ME_URL)
 
         self.assertEqual(res.status_code, status.HTTP_200_OK)
-        self.assertEqual(res.data,{
+        self.assertEqual(res.data, {
             'name': self.user.name,
             'email': self.user.email,
         })
@@ -156,7 +150,7 @@ class PrivateUserApiTests(TestCase):
         self.assertEqual(res.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
 
     def test_update_user_profile(self):
-        """Test updating the user profile for the authenticated user profile."""
+        """Test updating the user profile for the authenticated user."""
         payload = {'name': 'Updated Name', 'password': 'newpassword123'}
 
         res = self.client.patch(ME_URL, payload)
